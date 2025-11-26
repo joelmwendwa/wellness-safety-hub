@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness & Safety Hub | Your Guide to Well-being and Safety</title>
+    <link rel="icon" type="image/png" href="images/gettyimages-174082501-612x612.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Roboto', sans-serif; 
+        }
+        body { 
+            line-height: 1.6; 
+            background-color: #f5f7fa; 
+            color: #333; 
+            scroll-behavior: smooth;
+        }
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header { 
+            background: linear-gradient(135deg, #4CAF50, #2e7d32);
+            color: white; 
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header h1 { 
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        nav a { 
+            margin: 0 15px; 
+            font-weight: 500; 
+            transition: color 0.3s; 
+            position: relative;
+            padding: 5px 0;
+        }
+        nav a:hover { 
+            color: #ffe600; 
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffe600;
+            transition: width 0.3s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(rgba(76, 175, 80, 0.8), rgba(46, 125, 50, 0.8)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            text-align: center; 
+            padding: 100px 20px;
+            color: white;
+        }
+        .hero h2 { 
+            margin-bottom: 20px; 
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .hero p { 
+            max-width: 700px; 
+            margin: 0 auto 30px; 
+            font-size: 1.2rem;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #ffe600;
+            color: #2e7d32;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background-color: #fff;
+        }
+
+        /* Sections */
+        section { 
+            padding: 80px 20px; 
+        }
+        section h2 { 
+            color: #4CAF50; 
+            margin-bottom: 40px; 
+            text-align: center; 
+            font-size: 2.2rem;
+            position: relative;
+        }
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #4CAF50;
+            border-radius: 2px;
+        }
+        section p { 
+            margin-bottom: 15px; 
+        }
+
+        /* Card Layout */
+        .cards { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 30px; 
+            justify-content: center; 
+        }
+        .card { 
+            background-color: white; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px 20px; 
+            flex: 1 1 300px; 
+            max-width: 350px; 
+            text-align: center; 
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4CAF50, #2e7d32);
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .card h3 { 
+            margin-bottom: 15px; 
+            color: #2e7d32; 
+            font-size: 1.4rem;
+        }
+        .card i {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Founder Section */
+        #founder { 
+            background-color: #e0f2f1; 
+            padding: 80px 20px; 
+        }
+        .founder-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .founder-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .founder-image img { 
+            width: 250px; 
+            height: 250px; 
+            border-radius: 50%; 
+            object-fit: cover;
+            margin-bottom: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 5px solid white;
+        }
+        .founder-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        .founder-content h2 {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .founder-content h2::after {
+            left: 0;
+            transform: none;
+        }
+        .founder-content h3 { 
+            color: #004d40; 
+            margin-bottom: 20px; 
+            font-size: 1.3rem;
+        }
+        .founder-content p { 
+            margin-bottom: 20px; 
+            line-height: 1.7; 
+        }
+        .founder-content p.quote { 
+            font-weight: bold; 
+            color: #00796b; 
+            font-style: italic;
+            border-left: 4px solid #4CAF50;
+            padding-left: 15px;
+            margin: 30px 0;
+        }
+        .social-links { 
+            margin-top: 30px;
+        }
+        .social-links a { 
+            display: inline-block;
+            margin: 0 10px; 
+            font-weight: bold; 
+            transition: all 0.3s; 
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: white;
+        }
+        .social-links .twitter { background-color: #1DA1F2; }
+        .social-links .linkedin { background-color: #0077B5; }
+        .social-links .facebook { background-color: #4267B2; }
+        .social-links a:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer { 
+            background-color: #2e7d32; 
+            color: white; 
+            padding: 40px 20px 20px;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            gap: 30px;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #ffe600;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: #ffe600;
+            padding-left: 5px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #4CAF50;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background-color: #2e7d32;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 15px;
+            }
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+            }
+            .nav-links a {
+                margin: 10px 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .cards { 
+                flex-direction: column; 
+                align-items: center; 
+            }
+            .founder-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .founder-content h2::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <h1>Wellness & Safety Hub</h1>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="#mental-health">Mental Health</a>
+                <a href="#first-aid">First Aid</a>
+                <a href="#health-safety">Health & Safety</a>
+                <a href="#founder">Founder</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h2>Your Guide to Well-being and Safety</h2>
+            <p>Learn about mental health, get essential first aid tips, and stay informed about health & safety practices for home and workplace.</p>
+            <a href="#mental-health" class="cta-button">Explore Resources</a>
+        </div>
+    </div>
+
+    <!-- Mental Health Section -->
+    <section id="mental-health">
+        <div class="container">
+            <h2>Mental Health</h2>
+            <div class="cards">
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Stress Management</h3>
+                    <p>Learn effective techniques to manage stress and maintain a healthy mind through mindfulness, exercise, and healthy habits.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Support Resources</h3>
+                    <p>Find links to counseling, therapy, and mental health support groups available in your community and online.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Mood Tracker</h3>
+                    <p>Use our interactive tools to track your mood and recognize patterns for better emotional well-being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- First Aid Section -->
+    <section id="first-aid">
+        <div class="container">
+            <h2>First Aid</h2>
+            <div class="cards">
+                <div class="card">
+                    <i class="fas fa-first-aid"></i>
+                    <h3>Emergency Steps</h3>
+                    <p>Step-by-step instructions for handling common emergencies like cuts, burns, choking, and other urgent situations.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>CPR Guides</h3>
+                    <p>Learn how to perform CPR correctly and save lives in critical situations with our visual guides.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-download"></i>
+                    <h3>Resources</h3>
+                    <p>Download quick-reference charts and first aid manuals for easy access during emergencies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health & Safety Section -->
+    <section id="health-safety">
+        <div class="container">
+            <h2>Health & Safety</h2>
+            <div class="cards">
+                <div class="card">
+                    <i class="fas fa-hard-hat"></i>
+                    <h3>Workplace Safety</h3>
+                    <p>Tips and guidelines to maintain a safe working environment and prevent accidents and injuries.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-home"></i>
+                    <h3>Home Safety</h3>
+                    <p>Checklists and precautions to keep your home safe from common hazards and emergencies.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Emergency Preparedness</h3>
+                    <p>Prepare for emergencies with comprehensive plans, emergency contacts, and necessary resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder">
+        <div class="founder-container">
+            <div class="founder-image">
+                <img src="images/file_00000000bdcc720aa0e7af8c1ec3423f.png" alt="Daniel Kipkoech – Founder">
+            </div>
+            <div class="founder-content">
+                <h2>About the Founder</h2>
+                <h3>Daniel Kipkoech – Founder of Wellness & Safety Hub</h3>
+                
+                <p>From a young age, Daniel Kipkoech understood the importance of care, safety, and community support. His journey began in local volunteer programs, where he met individuals facing mental health challenges and saw how quickly emergencies could unfold when people lacked even the most basic safety knowledge.</p>
+                
+                <p>As Daniel continued his work within the community, he realized that people were eager to learn but often felt overwhelmed by complex information. This inspired him to create Wellness & Safety Hub—a welcoming space built on simplicity, trust, and compassion.</p>
+                
+                <p>Today, Wellness & Safety Hub stands as an extension of Daniel's lifelong mission: to help individuals feel more confident, prepared, and supported in their daily lives. He is deeply committed to sharing knowledge that strengthens mental resilience and equips communities with essential safety skills.</p>
+                
+                <p class="quote">"A safe mind and a safe environment create a stronger community." — Dan</p>
+                
+                <div class="social-links" style="margin-top:20px;">
+    <a href="https://wa.me/254792858668" target="_blank"
+       style="display:inline-block; padding:10px 16px; border-radius:6px; margin:5px;
+              background-color:#25D366; color:#fff; font-weight:bold; text-decoration:none;">
+        WhatsApp
+    </a>
+    <a href="https://facebook.com/dan" target="_blank"
+       style="display:inline-block; padding:10px 16px; border-radius:6px; margin:5px;
+              background-color:#1877F2; color:#fff; font-weight:bold; text-decoration:none;">
+        Facebook
+    </a>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#mental-health">Mental Health</a></li>
+                    <li><a href="#first-aid">First Aid</a></li>
+                    <li><a href="#health-safety">Health & Safety</a></li>
+                    <li><a href="#founder">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Emergency Contacts</a></li>
+                    <li><a href="#">Download Guides</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                   
+                <li><i class="fas fa-phone"></i> +254 792858668</li>
+                   
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Wellness & Safety Hub | All rights reserved</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
