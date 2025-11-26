@@ -205,16 +205,23 @@
             flex: 1;
             min-width: 300px;
             text-align: center;
+            position: relative;
         }
-        .founder-image img { 
-            width: 250px; 
-            height: 250px; 
-            border-radius: 50%; 
-            object-fit: cover;
-            margin-bottom: 20px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            border: 5px solid white;
-        }
+        .founder-image img {
+    width: 100%;        /* Makes image fill the container width */
+    max-width: 400px;   /* Optional: set a max width */
+    height: auto;       /* Maintain aspect ratio */
+    border-radius: 0;   /* Remove circular crop */
+    object-fit: cover;  /* Ensure it fills container nicely */
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: none;       /* Remove white border */
+    background-color: transparent;
+    display: block;
+    padding: 0;
+}
+
+        
         .founder-content {
             flex: 2;
             min-width: 300px;
@@ -496,7 +503,8 @@
     <section id="founder">
         <div class="founder-container">
             <div class="founder-image">
-                <img src="images/file_00000000bdcc720aa0e7af8c1ec3423f.png" alt="Daniel Kipkoech – Founder">
+                <!-- Placeholder image with initials -->
+               <img src="images/file_00000000bdcc720aa0e7af8c1ec3423f.png" alt="Daniel Kipkoech – Founder">
             </div>
             <div class="founder-content">
                 <h2>About the Founder</h2>
@@ -511,18 +519,17 @@
                 <p class="quote">"A safe mind and a safe environment create a stronger community." — Dan</p>
                 
                 <div class="social-links" style="margin-top:20px;">
-    <a href="https://wa.me/254792858668" target="_blank"
-       style="display:inline-block; padding:10px 16px; border-radius:6px; margin:5px;
-              background-color:#25D366; color:#fff; font-weight:bold; text-decoration:none;">
-        WhatsApp
-    </a>
-    <a href="https://facebook.com/dan" target="_blank"
-       style="display:inline-block; padding:10px 16px; border-radius:6px; margin:5px;
-              background-color:#1877F2; color:#fff; font-weight:bold; text-decoration:none;">
-        Facebook
-    </a>
-</div>
-
+                    <a href="https://wa.me/254792858668" target="_blank"
+                       style="display:inline-block; padding:10px 16px; border-radius:6px; margin:5px;
+                              background-color:#25D366; color:#fff; font-weight:bold; text-decoration:none;">
+                        WhatsApp
+                    </a>
+                    <a href="https://facebook.com/dan" target="_blank"
+                       style="display:inline-block; padding:10px 16px; border-radius:6px; margin:5px;
+                              background-color:#1877F2; color:#fff; font-weight:bold; text-decoration:none;">
+                        Facebook
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -551,9 +558,7 @@
             <div class="footer-column">
                 <h3>Contact</h3>
                 <ul>
-                   
-                <li><i class="fas fa-phone"></i> +254 792858668</li>
-                   
+                    <li><i class="fas fa-phone"></i> +254 792858668</li>
                 </ul>
             </div>
         </div>
